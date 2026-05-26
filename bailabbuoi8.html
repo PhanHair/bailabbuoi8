@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khoa CNTT - Đại Học Đại Nam | Đào Tạo Chuyên Ngành 2026</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. CSS RESET & GLOBAL STYLES
+           ========================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-main: #1a222d;
+            --bg-card: #253141;
+            --bg-card-hover: #2e3d52;
+            --primary-orange: #ff6b35;
+            --secondary-orange: #e65100;
+            --accent-cyan: #00e5ff;
+            --accent-yellow: #ffbf00;
+            --text-light: #ffffff;
+            --text-muted: #b0bec5;
+            --text-dark: #1e293b;
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Thanh cuộn tùy chỉnh */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #37474f;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-orange);
+        }
+
+        /* Container chuẩn */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==========================================
+           2. NAVIGATION BAR
+           ========================================== */
+        .navbar {
+            background-color: rgba(37, 49, 65, 0.95);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ff5252;
+            letter-spacing: 1px;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--text-light);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-orange);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-menu a:hover::after, .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(230, 81, 0, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 81, 0, 0.5);
+        }
+
+        /* ==========================================
+           3. HERO HERO SECTION (SLIDE GỐC)
+           ========================================== */
+        .hero-section {
+            padding: 140px 0 60px 0;
+            background: radial-gradient(circle at top right, rgba(230, 81, 0, 0.1), transparent);
+        }
+
+        .slide-mockup {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-orange), var(--accent-cyan));
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary-orange);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .main-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Bố cục Grid Chuyên Ngành */
+        .majors-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .major-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 24px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .major-card:hover {
+            transform: translateY(-5px);
+            background-color: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--secondary-orange);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .badge-khmt {
+            background-color: #d84315;
+        }
+
+        /* Khối ngành 1 */
+        .cntt-layout {
+            display: flex;
+            gap: 24px;
+        }
+
+        .media-box {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #37474f, #455a64);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #b0bec5;
+            border: 2px dashed rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-box i {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--primary-orange);
+            display: block;
+        }
+
+        .cntt-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .cntt-list li {
+            font-size: 15px;
+            font-weight: 500;
+            color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+        }
+
+        .cntt-list li i {
+            color: var(--primary-orange);
+            font-size: 14px;
+        }
+
+        .major-card:hover .cntt-list li {
+            transform: translateX(5px);
+        }
+
+        /* Khối ngành 2 & 3 */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .icon-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .icon-item {
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .icon-item i {
+            font-size: 32px;
+            color: var(--accent-cyan);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .icon-item span {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .icon-item:hover {
+            transform: scale(1.15);
+        }
+
+        .icon-item:hover i {
+            color: var(--accent-yellow);
+        }
+
+        /* Core Features (3 ô dưới) */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .feature-item {
+            background-color: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #cfd8dc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .feature-item i {
+            font-size: 18px;
+            color: var(--accent-yellow);
+        }
+
+        .feature-item:hover {
+            background-color: rgba(255, 235, 59, 0.05);
+            border-color: var(--accent-yellow);
+            color: #ffffff;
+        }
+
+        /* Footer Slide */
+        .slide-footer {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer-info-block {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-info-block i {
+            color: var(--accent-cyan);
+            font-size: 14px;
+        }
+
+        .university-brand {
+            color: #ff5252;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .hotline-pill {
+            background-color: rgba(255, 82, 82, 0.1);
+            border: 1px solid #ff5252;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slogan-text {
+            text-align: center;
+            font-size: 12px;
+            color: var(--accent-cyan);
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        /* ==========================================
+           4. STATS COUNTER SECTION (THÔNG TIN THÊM)
+           ========================================== */
+        .stats-section {
+            padding: 60px 0;
+            background-color: rgba(37, 49, 65, 0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ==========================================
+           5. DETAILED INFO SECTION (CHI TIẾT CHUYÊN NGÀNH)
+           ========================================== */
+        .detail-section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-orange);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition-smooth);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary-orange);
+            color: white;
+            border-color: var(--primary-orange);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .content-left h3 {
+            font-size: 24px;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+        }
+
+        .content-left p {
+            color: #cfd8dc;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .sub-major-list {
+            list-style: none;
+        }
+
+        .sub-major-list li {
+            background-color: rgba(255,255,255,0.02);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--primary-orange);
+        }
+
+        .sub-major-list strong {
+            color: white;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .sub-major-list span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .content-right {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-mini-card {
+            background-color: rgba(0,0,0,0.15);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .info-mini-card i {
+            font-size: 28px;
+            color: var(--accent-yellow);
+            margin-bottom: 10px;
+        }
+
+        /* ==========================================
+           6. INTERACTIVE MODAL BOX
+           ========================================== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            transform: scale(0.7);
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .close-modal:hover {
+            color: white;
+        }
+
+        /* ==========================================
+           7. ANIMATIONS KEYFRAMES
+           ========================================== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .majors-grid, .tab-content {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo-area">
+                <span class="logo-main">ĐẠI NAM</span>
+                <span class="logo-sub">KHOA CÔNG NGHỆ THÔNG TIN</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Trang Chủ</a></li>
+                <li><a href="#chuyen-nganh">Chuyên Ngành Đào Tạo</a></li>
+                <li><a href="#thong-ke">Thông Số Nổi Bật</a></li>
+            </ul>
+            <a href="tel:0981595599" class="nav-btn"><i class="fa-solid fa-phone"></i> Gọi Tư Vấn</a>
+        </div>
+    </nav>
+
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="slide-mockup">
+                
+                <div class="main-header">
+                    <h1 class="main-title" id="typing-title">ĐÀO TẠO CÁC CHUYÊN NGÀNH 2026</h1>
+                    <p class="main-subtitle">KHOA CÔNG NGHỆ THÔNG TIN - TRƯỜNG ĐẠI HỌC ĐẠI NAM</p>
+                </div>
+
+                <div class="majors-grid">
+                    
+                    <div class="major-card" onclick="openMajorDetail('cntt')">
+    <span class="badge"><i class="fa-solid fa-laptop-code"></i> 1. CÔNG NGHỆ THÔNG TIN</span>
+    
+    <div class="cntt-layout" style="flex-direction: column; gap: 15px;">
+        
+        <div class="media-box" style="width: 100%; height: 140px; padding: 0; overflow: hidden; border: none; background: none;">
+            <img src="https://atm273446-s3user.vcos.cloudstorage.com.vn/dhdainam/asset/images/banners/TR%C3%81N%20WEB-01.jpg" 
+                 alt="Banner Khoa CNTT Đại Nam" 
+                 style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+        </div>
+        
+        <ul class="cntt-list" style="flex-direction: row; flex-wrap: wrap; gap: 10px 20px;">
+            <li><i class="fa-solid fa-circle-play"></i> Hệ thống nhúng</li>
+            <li><i class="fa-solid fa-circle-play"></i> Phát triển phần mềm</li>
+            <li><i class="fa-solid fa-circle-play"></i> Robot và trí tuệ nhân tạo</li>
+        </ul>
+    </div>
+</div>
+
+                    <div class="right-column">
+                        <div class="major-card" onclick="openMajorDetail('httt')">
+                            <span class="badge"><i class="fa-solid fa-network-wired"></i> 2. HỆ THỐNG THÔNG TIN</span>
+                            <div class="icon-row">
+                                <div class="icon-item"><i class="fa-solid fa-cloud"></i><span>Điện toán</span></div>
+                                <div class="icon-item"><i class="fa-solid fa-server"></i><span>Cơ sở dữ liệu</span></div>
+                                <div class="icon-item"><i class="fa-solid fa-mobile-screen-button"></i><span>Ứng dụng</span></div>
+                            </div>
+                        </div>
+
+                        <div class="major-card" onclick="openMajorDetail('khmt')">
+                            <span class="badge badge-khmt"><i class="fa-solid fa-brain"></i> 3. KHOA HỌC MÁY TÍNH</span>
+                            <div class="icon-row">
+                                <div class="icon-item"><i class="fa-solid fa-chart-pie"></i><span>Khoa học dữ liệu</span></div>
+                                <div class="icon-item"><i class="fa-solid fa-robot"></i><span>Trí tuệ nhân tạo (AI)</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-item"><i class="fa-solid fa-graduation-cap"></i> Chương trình đào tạo thực tiễn</div>
+                    <div class="feature-item"><i class="fa-solid fa-heart"></i> Cơ hội thực tập</div>
+                    <div class="feature-item"><i class="fa-solid fa-circle-nodes"></i> Hệ sinh thái công nghệ</div>
+                </div>
+
+                <div class="slide-footer">
+                    <div class="footer-info-block">
+                        <i class="fa-solid fa-earth-asia"></i>
+                        <span>www.dainam.edu.vn</span>
+                    </div>
+                    <div class="university-brand">ĐẠI NAM UNIVERSITY</div>
+                    <div class="footer-info-block">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Phòng 306, Tòa nhà Control Building, Đại học Đại Nam</span>
+                    </div>
+                    <div class="hotline-pill">
+                        <i class="fa-solid fa-headset"></i> 0981 595 599
+                    </div>
+                </div>
+
+                <div class="slogan-text">Khơi dậy tiềm năng - Vươn tới thành công</div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section" id="thong-ke">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h2 class="counter" data-target="95">0</h2>
+                    <p>% Sinh viên có việc làm ngay</p>
+                </div>
+                <div class="stat-card">
+                    <h2 class="counter" data-target="50">0</h2>
+                    <p>+ Doanh nghiệp liên kết ký kết</p>
+                </div>
+                <div class="stat-card">
+                    <h2 class="counter" data-target="100">0</h2>
+                    <p>% Phòng Lab cấu hình cao</p>
+                </div>
+                <div class="stat-card">
+                    <h2 class="counter" data-target="12">0</h2>
+                    <p>Tháng thực tập trải nghiệm thực tế</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="detail-section" id="chuyen-nganh">
+        <div class="container">
+            <div class="section-header">
+                <h2>Khám Phá Chi Tiết Lộ Trình Học</h2>
+                <p>Hệ thống chương trình chuẩn hóa quốc tế, đáp ứng xu hướng thời đại số 2026</p>
+            </div>
+
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="switchTab(event, 'tab-cntt')">Công Nghệ Thông Tin</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-httt')">Hệ Thống Thông Tin</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-khmt')">Khoa Học Máy Tính</button>
+            </div>
+
+            <div id="tab-cntt" class="tab-content active">
+                <div class="content-left">
+                    <h3>Ngành Mũi Nhọn Cốt Lõi</h3>
+                    <p>Đào tạo chuyên sâu kỹ năng thiết kế, phát triển phần mềm, quản trị hệ thống và vận hành các phần cứng thông minh cơ bản.</p>
+                    <ul class="sub-major-list">
+                        <li>
+                            <strong>Hệ thống nhúng</strong>
+                            <span>Thiết kế vi mạch, lập trình robot IoT và thiết bị thông minh.</span>
+                        </li>
+                        <li>
+                            <strong>Phát triển phần mềm</strong>
+                            <span>Lập trình web, Mobile app Full-stack với các ngôn ngữ mới nhất.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="content-right">
+                    <div class="info-mini-card"><i class="fa-solid fa-code"></i><h4>5000+ Dòng code/kỳ</h4></div>
+                    <div class="info-mini-card"><i class="fa-solid fa-gamepad"></i><h4>Hackathon thường niên</h4></div>
+                </div>
+            </div>
+
+            <div id="tab-httt" class="tab-content">
+                <div class="content-left">
+                    <h3>Hệ Thống Thông Tin</h3>
+                    <p>Giao thoa giữa công nghệ thông tin và quản trị doanh nghiệp, giúp vận hành tối ưu hóa dòng chảy dữ liệu kinh doanh.</p>
+                    <ul class="sub-major-list">
+                        <li>
+                            <strong>Phân tích hệ thống dữ liệu</strong>
+                            <span>Thiết kế kiến trúc dữ liệu cho doanh nghiệp tài chính, thương mại điện tử.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="content-right">
+                    <div class="info-mini-card"><i class="fa-solid fa-database"></i><h4>SQL & Big Data</h4></div>
+                    <div class="info-mini-card"><i class="fa-solid fa-chart-line"></i><h4>Business Analyst</h4></div>
+                </div>
+            </div>
+
+            <div id="tab-khmt" class="tab-content">
+                <div class="content-left">
+                    <h3>Khoa Học Máy Tính</h3>
+                    <p>Nơi kiến tạo các thuật toán lõi cao cấp, nền tảng sâu sắc về xử lý mô hình AI lớn và dữ liệu quy mô toàn cầu.</p>
+                    <ul class="sub-major-list">
+                        <li>
+                            <strong>Trí tuệ nhân tạo (AI)</strong>
+                            <span>Học máy (Machine Learning), Thị giác máy tính và Xử lý ngôn ngữ tự nhiên.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="content-right">
+                    <div class="info-mini-card"><i class="fa-solid fa-gears"></i><h4>Deep Learning</h4></div>
+                    <div class="info-mini-card"><i class="fa-solid fa-user-shield"></i><h4>An Toàn Bảo Mật</h4></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" style="color: var(--primary-orange); margin-bottom: 15px;"></h3>
+            <p id="modalBody" style="font-size: 14px; line-height: 1.8; color: #cfd8dc;"></p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Hiệu ứng gõ chữ (Typing Effect) cho tiêu đề chính
+        const titleElement = document.getElementById('typing-title');
+        const originalText = titleElement.innerText;
+        titleElement.innerText = '';
+        let index = 0;
+
+        function typeWriter() {
+            if (index < originalText.length) {
+                titleElement.innerHTML += originalText.charAt(index);
+                index++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        window.addEventListener('DOMContentLoaded', typeWriter);
+
+        // 2. Logic chuyển đổi các Tab Chi Tiết Ngành (Tabs System)
+        function switchTab(event, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // 3. Logic hiển thị Hộp thoại Pop-up thông tin nhanh (Modal)
+        const modalData = {
+            cntt: {
+                title: "Ngành Công Nghệ Thông Tin",
+                text: "Lựa chọn hàng đầu cho các lập trình viên tương lai. Bạn sẽ được học từ cơ bản đến nâng cao về cấu trúc dữ liệu, giải thuật, lập trình hướng đối tượng, phát triển ứng dụng di động và các hệ thống nhúng thông minh thế hệ mới."
+            },
+            httt: {
+                title: "Ngành Hệ Thống Thông Tin",
+                text: "Chuyên ngành đào tạo kỹ sư có khả năng phân tích, thiết kế và quản trị các hệ thống thông tin lớn trong doanh nghiệp. Cơ hội nghề nghiệp rộng mở: Chuyên viên phân tích nghiệp vụ (BA), kiến trúc sư dữ liệu Cloud."
+            },
+            khmt: {
+                title: "Ngành Khoa Học Máy Tính",
+                text: "Tập trung sâu vào cốt lõi toán học máy tính và các mô hình học máy thông minh AI. Sinh viên được nghiên cứu thuật toán, xử lý dữ liệu lớn (Big Data) và phát triển các mô hình trí tuệ nhân tạo ứng dụng thực tế."
+            }
+        };
+
+        function openMajorDetail(key) {
+            const modal = document.getElementById('infoModal');
+            document.getElementById('modalTitle').innerText = modalData[key].title;
+            document.getElementById('modalBody').innerText = modalData[key].text;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').classList.remove('active');
+        }
+
+        // Khóa đóng modal khi click ra ngoài vùng trung tâm
+        window.onclick = function(event) {
+            const modal = document.getElementById('infoModal');
+            if (event.target == modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        // 4. Hiệu ứng chạy số tự động (Counter Animation) khi cuộn chuột tới
+        const counters = document.querySelectorAll('.counter');
+        let speed = 40; 
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = Math.ceil(target / speed);
+
+                    if (count < target) {
+                        counter.innerText = count + inc;
+                        setTimeout(updateCount, 30);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Kích hoạt chạy số khi vùng hiển thị cuộn đến
+        let observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) {
+                startCounters();
+                observer.disconnect(); // Chạy 1 lần duy nhất
+            }
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.stats-section'));
+    </script>
+</body>
+</html>
